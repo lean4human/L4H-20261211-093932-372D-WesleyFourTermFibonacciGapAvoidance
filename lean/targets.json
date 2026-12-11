@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$, there is a coloring $c:\\{1,\\ldots,N\\}\\to\\{0,1\\}$ such that for every $d\\in F$ and every integer $x\\ge 1$ with $x+3d\\le N$, the colors $c(x),c(x+d),c(x+2d),c(x+3d)$ are not all equal. In Wesley’s notation this asserts $n(\\mathrm{AP}_{F},4;2)=\\infty$.",
+          "title": "Wesley’s four-term Fibonacci-gap conjecture",
+          "value": "Determines that the Ramsey threshold for a monochromatic four-term arithmetic progression with positive Fibonacci common difference under two colors is infinite."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，都存在一个二染色 $c:\\{1,\\ldots,N\\}\\to\\{0,1\\}$，使得对每个 $d\\in F$ 和每个满足 $x\\ge 1$、$x+3d\\le N$ 的整数 $x$，$c(x),c(x+d),c(x+2d),c(x+3d)$ 不全相同。用韦斯利的记号，这就是说 $n(\\mathrm{AP}_{F},4;2)=\\infty$。",
+          "title": "韦斯利的斐波那契公差四项等差数列猜想",
+          "value": "确定了两色染色下迫使出现公差为正斐波那契数的单色四项等差数列的拉姆齐阈值为无穷大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William J. Wesley"
+        ],
+        "locator": "Section Four, subsection Three, page sixteen, Conjecture One, second conjunct",
+        "path": "README.md",
+        "prior_credit": "William J. Wesley posed the conjecture. The fixed Trureturing development gives a proof by a rotation coloring.",
+        "revision": "3fe53c21474047ff67aded60ccd3867dd258e610",
+        "sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f"
+      },
+      "state": "preparing",
+      "target_digest": "e16ce7f6291aadffbc0b135b630db61a71661bf978fd741f033be15eabb3691e"
+    }
+  }
 }
