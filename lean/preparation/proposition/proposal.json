@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$, there is a coloring $c:\\{1,\\ldots,N\\}\\to\\{0,1\\}$",
+      "id": "finite-two-coloring",
+      "lean_fragment": "∀ N : ℕ, 1 ≤ N →\n    ∃ c : ℕ → Fin 2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F=\\{1,2,3,5,8,\\ldots\\}$ be the set of positive Fibonacci numbers, with $F_1=F_2=1$ and $F_{m+2}=F_{m+1}+F_m$ for $m\\ge 1$.",
+      "id": "positive-fibonacci-values",
+      "lean_fragment": "1 ≤ m → x + 3 * Nat.fib m ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $d\\in F$ and every integer $x\\ge 1$ with $x+3d\\le N$",
+      "id": "progression-in-interval",
+      "lean_fragment": "∀ x m : ℕ, 1 ≤ x → 1 ≤ m → x + 3 * Nat.fib m ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the colors $c(x),c(x+d),c(x+2d),c(x+3d)$ are not all equal.",
+      "id": "four-term-avoidance",
+      "lean_fragment": "¬ (∀ i : ℕ, i < 4 → c (x + i * Nat.fib m) = c x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Wesley’s notation this asserts $n(\\mathrm{AP}_{F},4;2)=\\infty$.",
+      "id": "infinite-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N →\n    ∃ c : ℕ → Fin 2,\n      ∀ x m : ℕ, 1 ≤ x → 1 ≤ m → x + 3 * Nat.fib m ≤ N →\n        ¬ (∀ i : ℕ, i < 4 → c (x + i * Nat.fib m) = c x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fe53c21474047ff67aded60ccd3867dd258e610",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement captures the second part of the published conjecture as the absence of a finite forcing threshold. A fixed Trureturing theorem provides one avoiding coloring whose restriction witnesses each finite case.",
+      "credit": "William J. Wesley posed this conjecture in his Integers article published in 2025. The later proof by a rotation coloring is credited to the fixed Trureturing development.",
+      "motivation": "Wesley proved that two colors suffice to avoid five-term arithmetic progressions with a positive Fibonacci common difference. The conjecture asks whether four terms can also be avoided on every finite initial interval.",
+      "statement": "For every positive integer $N$, there is a coloring $c:\\{1,\\ldots,N\\}\\to\\{0,1\\}$ such that for every $d\\in F$ and every integer $x\\ge 1$ with $x+3d\\le N$, the colors $c(x),c(x+d),c(x+2d),c(x+3d)$ are not all equal. In Wesley’s notation this asserts $n(\\mathrm{AP}_{F},4;2)=\\infty$.",
+      "title": "Wesley’s four-term Fibonacci-gap conjecture"
+    },
+    "zh": {
+      "contribution": "形式化陈述将原猜想第二项表达为有限迫使阈值不存在。Trureturing 固定版本给出的全局规避染色，限制到各有限初始区间即为所需见证。",
+      "credit": "William J. Wesley 在二〇二五年发表于 Integers 的论文中提出原猜想。后续旋转染色证明归功于固定版本的 Trureturing 开发成果。",
+      "motivation": "韦斯利证明了用两种颜色可以规避公差为正斐波那契数的五项单色等差数列。原猜想进一步询问能否在每个有限初始区间中规避这样的四项数列。",
+      "statement": "对每个正整数 $N$，都存在一个二染色 $c:\\{1,\\ldots,N\\}\\to\\{0,1\\}$，使得对每个 $d\\in F$ 和每个满足 $x\\ge 1$、$x+3d\\le N$ 的整数 $x$，$c(x),c(x+d),c(x+2d),c(x+3d)$ 不全相同。用韦斯利的记号，这就是说 $n(\\mathrm{AP}_{F},4;2)=\\infty$。",
+      "title": "韦斯利的斐波那契公差四项等差数列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance",
+  "review_scope": {
+    "boundary_cases": "The start one, gap one and last term at the upper endpoint are included. Size zero and gap zero are excluded. Sizes one through three admit colorings and contain no eligible progression.",
+    "correspondence": {
+      "conclusion": "Every positive finite initial interval admits a two-valued coloring in which every eligible four-term progression has at least two differently colored terms.",
+      "correspondence": "A finite coloring extends arbitrarily to the natural numbers. The lower bound on the start, positivity of the common difference and upper bound on the last term keep every required comparison inside the interval. Every positive Fibonacci gap has a positive index. Equality with the first color tests monochromaticity of all four terms.",
+      "definitions": "Section One defines the least forcing size. Section Two defines the positive Fibonacci set and the infinity convention. Lean uses the usual Fibonacci function and a two-element finite color type.",
+      "hypotheses": "The interval has positive size. The start and Fibonacci index are positive, the last term is at most the size of the interval, and a coloring may leave a color unused.",
+      "reviewer": "site-review-SLMcQEzexWrXFBVNe4w2WmimC6ksrQY5ybUbKLlwJV4",
+      "scope": "The frozen statement covers the second part of Conjecture One. Its first part is a separate claim about three-term difference sequences in four colors. The original paper proves the five-term bound in Theorem Two, and the later fixed Trureturing theorem proves the scoped four-term claim.",
+      "source_statement": "Section Four, subsection Three, page sixteen of Wesley’s article states Conjecture One. Its second part asserts an infinite threshold for four-term arithmetic progressions with positive Fibonacci common difference and two colors."
+    },
+    "dependencies": "The frozen target imports only Mathlib and uses its natural numbers, finite color type and Fibonacci sequence. The separate proof bridge uses the fixed upstream theorem and same-version gap set and progression definitions.",
+    "domains": "The Lean lower bounds select positive sizes, starting points and Fibonacci indices from the natural numbers. The two possible colors are the elements of the finite type of size two.",
+    "nonvacuity": "For size four the start one and gap one give an eligible progression, and a constant coloring fails. The target requires an avoiding witness for every positive size.",
+    "preparer": "site-publication-3fe53c21474047ff67aded60ccd3867dd258e610",
+    "reviewer": "site-review-SLMcQEzexWrXFBVNe4w2WmimC6ksrQY5ybUbKLlwJV4",
+    "source_sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f",
+    "target_digest": "e16ce7f6291aadffbc0b135b630db61a71661bf978fd741f033be15eabb3691e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William J. Wesley"
+    ],
+    "locator": "Section Four, subsection Three, page sixteen, Conjecture One, second conjunct",
+    "path": "README.md",
+    "prior_credit": "William J. Wesley posed the conjecture. The fixed Trureturing development gives a proof by a rotation coloring.",
+    "revision": "3fe53c21474047ff67aded60ccd3867dd258e610",
+    "sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f"
+  },
+  "source_digest": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f",
+  "sources": {
+    "README.md": {
+      "sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 1 ≤ N →\n    ∃ c : ℕ → Fin 2,\n      ∀ x m : ℕ, 1 ≤ x → 1 ≤ m → x + 3 * Nat.fib m ≤ N →\n        ¬ (∀ i : ℕ, i < 4 → c (x + i * Nat.fib m) = c x)\n",
+    "state": "preparing",
+    "target_digest": "e16ce7f6291aadffbc0b135b630db61a71661bf978fd741f033be15eabb3691e"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes one through three allow colorings and are too short for an eligible progression. Size zero is outside the original threshold domain.",
+      "clause": "finite-two-coloring",
+      "conclusion": "A coloring witness must satisfy the subsequent avoidance condition. Its choice may depend on the size of the interval.",
+      "definitions": "The positive integers up to the size of the interval are colored with two available labels. The Lean function into Fin 2 allows exactly those two labels.",
+      "dependencies": "The domain and codomain use the standard Mathlib natural numbers and finite type of two colors.",
+      "hypotheses": "The positive size is the only hypothesis on the interval. A coloring on the interval extends by any color to the rest of the natural numbers, and any natural number coloring restricts to the interval.",
+      "nonvacuity": "Size four already tests a progression starting at one with common difference one. The avoidance requirement then rules out constant witnesses.",
+      "quantifiers": "A coloring is chosen after quantifying universally over positive sizes of the initial interval.",
+      "scope_and_credit": "Wesley defines the threshold over finite initial intervals in Section One and poses the relevant conjecture on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one and two both represent the permitted gap one. Index three gives gap two. Duplicate indices repeat the same check and do not change the set.",
+      "clause": "positive-fibonacci-values",
+      "conclusion": "The conclusion uses the corresponding positive Fibonacci value as the common difference in each of the four indexed terms.",
+      "definitions": "Mathlib Nat.fib starts with zero and one at indices zero and one. The standard recurrence gives one at index two and the successive positive Fibonacci values.",
+      "dependencies": "The target uses Mathlib Nat.fib. The fixed upstream fibSet uses the same positive-index restriction for the proof bridge.",
+      "hypotheses": "The lower bound on the index excludes the zero gap. The last term bound only limits whether the progression belongs to the interval.",
+      "nonvacuity": "The eligible gap set contains one, so the start one and interval size four give an actual witness to eligibility.",
+      "quantifiers": "Quantifying over all positive indices checks every member of the set of positive Fibonacci values.",
+      "scope_and_credit": "Section Two on page three supplies the explicit positive Fibonacci set and initial values. The frozen recurrence writes the usual positive-index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A start of one and last term equal to the interval size are admitted. Positions beyond the interval cannot enter a required color comparison.",
+      "clause": "progression-in-interval",
+      "conclusion": "Every eligible progression fully inside the finite interval is subject to the same color inequality.",
+      "definitions": "The four positions are the start followed by one, two and three times a single positive common difference added to the start.",
+      "dependencies": "Natural-number order and arithmetic establish interval membership using the same Mathlib Fibonacci value at each step.",
+      "hypotheses": "The lower bound on the start and upper bound on the last term are equivalent to all four positions belonging to the interval since the gap is positive.",
+      "nonvacuity": "With interval size four and gap one, the start one and exact endpoint four meet all the position hypotheses.",
+      "quantifiers": "After the coloring is chosen, every eligible start and positive Fibonacci gap is tested.",
+      "scope_and_credit": "Section One defines progressions by a common difference. The separate first part of the conjecture instead allows the successive gaps to vary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero compares the start with itself, and index three includes the final term. Index four does not enter the four-term test.",
+      "clause": "four-term-avoidance",
+      "conclusion": "At least one color in the progression differs from the first term color, so the progression is monochromatic in neither of the two classes.",
+      "definitions": "All four colors are equal precisely when each color equals that of the initial term.",
+      "dependencies": "Equality in Fin 2 represents equality of colors. The upstream HasAP definition supplies the identical four indexed membership comparisons in the proof.",
+      "hypotheses": "Each indexed position belongs to the interval by the preceding start and endpoint hypotheses, and the same gap enters every position.",
+      "nonvacuity": "A constant coloring of the first four positive integers fails the condition for start one and common difference one.",
+      "quantifiers": "Natural indices less than four are precisely zero, one, two and three. The universal color equality over them is negated.",
+      "scope_and_credit": "The four-term and two-color parameters are from the second part of Wesley’s Conjecture One. The original paper proves a five-term result separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest interval size is one. Short intervals allow avoiding witnesses even when no qualifying progression fits, while the quantifier also includes all larger sizes.",
+      "clause": "infinite-threshold",
+      "conclusion": "Each positive finite initial interval admits a coloring avoiding every eligible monochromatic four-term progression. This proves the conjecture in its asserted direction.",
+      "definitions": "The threshold uses the positive Fibonacci gap set, progression length four and two available colors. Infinity denotes lack of a finite forcing size.",
+      "dependencies": "The target directly represents nonexistence through quantification and uses only Mathlib definitions. The solution separately imports the fixed upstream theorem.",
+      "hypotheses": "The quantified progressions have positive start, one positive Fibonacci common difference and all four terms in the interval. The coloring need not use both colors.",
+      "nonvacuity": "One finite avoiding example alone does not suffice, since the requirement runs over every positive finite size.",
+      "quantifiers": "The threshold would be the least positive size at which every coloring forces a progression. Nonexistence means that at each positive size there is an avoiding coloring.",
+      "scope_and_credit": "Wesley proposed the original second conjunct on page sixteen. The complete subsequent fixed Trureturing proof is cited separately as a prior solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dda6ed67904d314b1660ba7896c5e030644fde57f2f6d4eeeb06cb686fceb67e",
+  "repository": "lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance",
+  "reviewer_operation": "site-review-SLMcQEzexWrXFBVNe4w2WmimC6ksrQY5ybUbKLlwJV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reviewed the journal article by William J. Wesley, pages one through three and sixteen, with the frozen manuscript and target. The article defines the threshold by forcing a qualifying progression in every coloring, defines the positive Fibonacci set and specifies the infinity convention. The second part of Conjecture One denies a finite forcing threshold. The anchors account for every positive size, the existential two-coloring, the positive Fibonacci gap and start, the final-term bound and the four-term color test. Both translations preserve those requirements. The separate first part uses three terms with independently eligible gaps and four colors. The five-term bound is already proved in the original article. The scoped claim omits no source condition. The citations separately credit Wesley as proposer and Trureturing for the later proof.",
+  "source_digest": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f",
+  "target_id": "proposition"
+}
