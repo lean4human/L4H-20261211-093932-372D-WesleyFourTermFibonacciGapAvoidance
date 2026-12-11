@@ -24,6 +24,30 @@
           "value": "确定了两色染色下迫使出现公差为正斐波那契数的单色四项等差数列的拉姆齐阈值为无穷大。"
         }
       },
+      "review": {
+        "boundary_cases": "The start one, gap one and last term at the upper endpoint are included. Size zero and gap zero are excluded. Sizes one through three admit colorings and contain no eligible progression.",
+        "correspondence": {
+          "conclusion": "Every positive finite initial interval admits a two-valued coloring in which every eligible four-term progression has at least two differently colored terms.",
+          "correspondence": "A finite coloring extends arbitrarily to the natural numbers. The lower bound on the start, positivity of the common difference and upper bound on the last term keep every required comparison inside the interval. Every positive Fibonacci gap has a positive index. Equality with the first color tests monochromaticity of all four terms.",
+          "definitions": "Section One defines the least forcing size. Section Two defines the positive Fibonacci set and the infinity convention. Lean uses the usual Fibonacci function and a two-element finite color type.",
+          "hypotheses": "The interval has positive size. The start and Fibonacci index are positive, the last term is at most the size of the interval, and a coloring may leave a color unused.",
+          "reviewer": "site-review-SLMcQEzexWrXFBVNe4w2WmimC6ksrQY5ybUbKLlwJV4",
+          "scope": "The frozen statement covers the second part of Conjecture One. Its first part is a separate claim about three-term difference sequences in four colors. The original paper proves the five-term bound in Theorem Two, and the later fixed Trureturing theorem proves the scoped four-term claim.",
+          "source_statement": "Section Four, subsection Three, page sixteen of Wesley’s article states Conjecture One. Its second part asserts an infinite threshold for four-term arithmetic progressions with positive Fibonacci common difference and two colors."
+        },
+        "dependencies": "The frozen target imports only Mathlib and uses its natural numbers, finite color type and Fibonacci sequence. The separate proof bridge uses the fixed upstream theorem and same-version gap set and progression definitions.",
+        "domains": "The Lean lower bounds select positive sizes, starting points and Fibonacci indices from the natural numbers. The two possible colors are the elements of the finite type of size two.",
+        "evidence": {
+          "audit_sha256": "b6400d41ca56187ce7c9a100accae7e7d5e0540de032afe20d3195b9395004e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dda6ed67904d314b1660ba7896c5e030644fde57f2f6d4eeeb06cb686fceb67e"
+        },
+        "nonvacuity": "For size four the start one and gap one give an eligible progression, and a constant coloring fails. The target requires an avoiding witness for every positive size.",
+        "preparer": "site-publication-3fe53c21474047ff67aded60ccd3867dd258e610",
+        "reviewer": "site-review-SLMcQEzexWrXFBVNe4w2WmimC6ksrQY5ybUbKLlwJV4",
+        "source_sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f",
+        "target_digest": "e16ce7f6291aadffbc0b135b630db61a71661bf978fd741f033be15eabb3691e"
+      },
       "source": {
         "authors": [
           "William J. Wesley"
@@ -34,7 +58,7 @@
         "revision": "3fe53c21474047ff67aded60ccd3867dd258e610",
         "sha256": "a7eba4ef26cf67eb8dfda514123278dad2f2f6798c0e43129502891dfb1be57f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e16ce7f6291aadffbc0b135b630db61a71661bf978fd741f033be15eabb3691e"
     }
   }
